@@ -38,8 +38,13 @@ namespace usbtmcdemo
                 string idn = dev.Query("*IDN?");
                 Console.WriteLine($"*IDN? -> {idn}");
 
-                // Команда без ответа
-                dev.Write("*CLS");
+                //// Команда без ответа
+                //dev.Write("*RST");
+
+                Console.WriteLine($"Выставили режим MODE:SQR:2.5:2");
+                dev.Write(":MODE:SQR:2.5:2");
+
+                Console.WriteLine($"Получили режим: {dev.Query(":MODE?")}");
 
                 // Пример бинарного #-блока
                 // byte[] png = dev.QueryDefiniteBlock(":DISPlay:DATA? PNG");
